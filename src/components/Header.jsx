@@ -1,5 +1,5 @@
-import { FaSpotify } from 'react-icons/fa';
-import SearchBar from './SearchBar';
+import { FaSpotify } from "react-icons/fa";
+import SearchBar from "./SearchBar";
 
 function Header({ searchValue, onSearchChange, searchInputRef, isSearchOpen }) {
   return (

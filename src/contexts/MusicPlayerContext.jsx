@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 
 const MusicPlayerContext = createContext(null);
 
@@ -8,7 +8,9 @@ export function MusicPlayerProvider({ children }) {
   const [queue, setQueue] = useState([]);
   const [recentTracks, setRecentTracks] = useState(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem('fiecfy-recent-tracks') || '[]');
+      const saved = JSON.parse(
+        localStorage.getItem("fiecfy-recent-tracks") || "[]",
+      );
       return Array.isArray(saved) ? saved : [];
     } catch {
       return [];
@@ -18,23 +20,30 @@ export function MusicPlayerProvider({ children }) {
   const [volume, setVolume] = useState(0.5);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [playbackError, setPlaybackError] = useState('');
+  const [playbackError, setPlaybackError] = useState("");
 
   useEffect(() => {
     try {
-      localStorage.setItem('fiecfy-recent-tracks', JSON.stringify(recentTracks));
-    } catch {
-    }
+      localStorage.setItem(
+        "fiecfy-recent-tracks",
+        JSON.stringify(recentTracks),
+      );
+    } catch {}
   }, [recentTracks]);
 
   function playTrack(nextTrack, nextQueue = []) {
     if (!nextTrack?.preview && !nextTrack?.audio_url) {
-      setPlaybackError('Esta faixa não possui prévia disponível.');
+      setPlaybackError("Esta faixa não possui prévia disponível.");
       return;
     }
-    setPlaybackError('');
+    setPlaybackError("");
     setTrack(nextTrack);
-    setRecentTracks((current) => [nextTrack, ...current.filter((item) => item.id !== nextTrack.id)].slice(0, 10));
+    setRecentTracks((current) =>
+      [nextTrack, ...current.filter((item) => item.id !== nextTrack.id)].slice(
+        0,
+        10,
+      ),
+    );
     setQueue(nextQueue.length ? nextQueue : [nextTrack]);
     setCurrentTime(0);
     setDuration(0);
@@ -43,7 +52,7 @@ export function MusicPlayerProvider({ children }) {
 
   function togglePlay() {
     if (!track?.preview && !track?.audio_url) return;
-    setPlaybackError('');
+    setPlaybackError("");
     setIsPlaying((playing) => !playing);
   }
 
@@ -55,16 +64,34 @@ export function MusicPlayerProvider({ children }) {
   }
 
   const value = {
-    audioRef, track, queue, recentTracks, isPlaying, volume, currentTime, duration,
-    playbackError, playTrack, togglePlay, playAdjacent, setVolume,
-    setCurrentTime, setDuration, setIsPlaying, setPlaybackError,
+    audioRef,
+    track,
+    queue,
+    recentTracks,
+    isPlaying,
+    volume,
+    currentTime,
+    duration,
+    playbackError,
+    playTrack,
+    togglePlay,
+    playAdjacent,
+    setVolume,
+    setCurrentTime,
+    setDuration,
+    setIsPlaying,
+    setPlaybackError,
   };
 
-  return <MusicPlayerContext.Provider value={value}>{children}</MusicPlayerContext.Provider>;
+  return (
+    <MusicPlayerContext.Provider value={value}>
+      {children}
+    </MusicPlayerContext.Provider>
+  );
 }
 
 export function useMusicPlayer() {
   const context = useContext(MusicPlayerContext);
-  if (!context) throw new Error('Erro interno no sistema, 404');
+  if (!context) throw new Error("Erro interno no sistema, 404");
   return context;
 }

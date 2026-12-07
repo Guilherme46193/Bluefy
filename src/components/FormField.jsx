@@ -1,4 +1,13 @@
-function FormField({ id, label, type = 'text', value, onChange, placeholder, autoComplete, minLength }) {
+function FormField({
+  id,
+  label,
+  type = "text",
+  value,
+  onChange,
+  placeholder,
+  autoComplete,
+  minLength,
+}) {
   return (
     <label htmlFor={id} className="block text-sm font-semibold">
       {label}
