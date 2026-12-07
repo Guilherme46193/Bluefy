@@ -1,6 +1,18 @@
 @import "tailwindcss";
 
-/* Mantém a rolagem funcional sem exibir a barra. */
+html,
+body,
+#root {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+#root::-webkit-scrollbar {
+  display: none;
+}
+
 .scrollbar-hidden {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -10,7 +22,6 @@
   display: none;
 }
 
-/* Mantem os campos escuros quando o navegador preenche os dados salvos. */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus {

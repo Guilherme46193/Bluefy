@@ -1,16 +1,18 @@
-# React + Vite
+# Bluefy
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicativo de músicas desenvolvido com React e Vite.
 
-Currently, two official plugins are available:
+## Desenvolvimento
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Instale as dependências com `npm install` e inicie o servidor local com `npm run dev`.
 
-## React Compiler
+## Produção
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Gere a versão de produção com `npm run build`. Para conferir os arquivos gerados localmente, use `npm run preview`.
 
-## Expanding the ESLint configuration
+## Tecnologias
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React
+- Vite
+- ESLint
+- API do Deezer para pesquisa de músicas e álbuns
